@@ -12,7 +12,7 @@ An [MCP (Model Context Protocol)](https://modelcontextprotocol.io) server that g
 - Work with labels, approvals and the workflow board
 - Generate post text, hashtags and images with AI
 - Work inside any workspace you are a member of
-- Reach every other RecurPost API endpoint (301 in all: inbox, feeds, groups, team roles, custom reports, account settings and more) through `find_endpoints` and `call_endpoint`
+- Reach every other RecurPost API endpoint (303 in all: inbox, feeds, groups, team roles, custom reports, account settings and more) through `find_endpoints` and `call_endpoint`
 
 ## Upgrading from 1.x
 
@@ -225,7 +225,7 @@ Each tool is named after the API endpoint it calls.
 
 ### Every other endpoint: `find_endpoints` and `call_endpoint`
 
-The server ships a compact catalog of all 301 RecurPost API v2 endpoints.
+The server ships a compact catalog of all 303 RecurPost API v2 endpoints.
 
 - `find_endpoints` searches it by words (and optionally a module such as
   `inbox`, `feeds` or `workflow_board`) and returns matching endpoint ids
