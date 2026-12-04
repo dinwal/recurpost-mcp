@@ -181,7 +181,7 @@ export const CURATED_TOOLS: CuratedTool[] = [
     name: "post_content",
     endpoint: "post_content",
     description:
-      "Publish a post now, or schedule it, on one or more social accounts. id takes one or more smpa_id values from social_account_list. Without schedule_date_time the post goes out IMMEDIATELY, so confirm with the user before calling without it. schedule_date_time is YYYY-MM-DD HH:MM:SS in each account's own timezone, or ISO 8601 with an offset for one exact moment. message is required; a per-network text (fb_message, in_message and so on) replaces it on that network. Media: image_url (list of public image URLs) or video_url. The answer's post_data.id is the post id for post_status and post_details. " +
+      "Publish a post now, or schedule it, on one or more social accounts. id takes one or more smpa_id values from social_account_list. Without schedule_date_time the post goes out IMMEDIATELY, so confirm with the user before calling without it. schedule_date_time is YYYY-MM-DD HH:MM:SS in each account's own timezone, or ISO 8601 with an offset for one exact moment. message is required; a per-network text (fb_message, in_message and so on) replaces it on that network. Media: image_url (list of public image URLs) and/or video_url (one public video URL, or a list for an Instagram or Threads carousel; with images they share one carousel ordered by media_order). The answer's post_data.id is the post id for post_status and post_details. " +
       RARE_POST_OPTIONS,
     params: ["id", "workspace_id"],
     compose: "full",
