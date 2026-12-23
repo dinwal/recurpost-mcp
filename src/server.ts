@@ -21,6 +21,7 @@ const INSTRUCTIONS = `RecurPost schedules and publishes social media posts.
 - Ids are opaque encrypted strings: take them from list tools (workspace_list ws_id, social_account_list smpa_id, library_list cd_id, queue_list id / post_id) and pass them back unchanged.
 - workspace_id is optional everywhere; leave it out for the user's default workspace.
 - The curated tools cover everyday work. For anything else (inbox, feeds, groups, team roles, custom reports, account settings, library tools and more) call find_endpoints, then call_endpoint with the endpoint id it returns.
+- YouTube is not available through the API: tell the user to use the RecurPost app for it.
 - post_content without schedule_date_time publishes immediately. Ask the user before publishing, deleting or any call that needs confirm: true.
 - Errors show the API's error message and code; explain them to the user instead of retrying blindly. On a 429, wait for retry_after_seconds.`;
 
