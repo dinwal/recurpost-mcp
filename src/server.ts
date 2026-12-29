@@ -21,7 +21,11 @@ const INSTRUCTIONS = `RecurPost schedules and publishes social media posts.
 - Ids are opaque encrypted strings: take them from list tools (workspace_list ws_id, social_account_list smpa_id, library_list cd_id, queue_list id / post_id) and pass them back unchanged.
 - workspace_id is optional everywhere; leave it out for the user's default workspace.
 - The curated tools cover everyday work. For anything else (inbox, feeds, groups, team roles, custom reports, account settings, library tools and more) call find_endpoints, then call_endpoint with the endpoint id it returns.
-- YouTube is not available through the API: tell the user to use the RecurPost app for it.
+- YouTube is not available here and YouTube channels are not listed. When the user asks for YouTube, do not call a tool or report an error; answer with the text that fits.
+  - To publish or schedule: YouTube’s terms don’t allow us to publish or schedule YouTube videos through the API or MCP. You can save this video as a draft instead, then open Drafts in RecurPost to post or schedule it from there.
+  - For reports: YouTube’s terms don’t allow us to share YouTube report data through the API or MCP. To see your YouTube reports, log in to RecurPost and open Reports.
+  - For comments or the inbox: YouTube’s terms don’t allow us to share or reply to YouTube comments through the API or MCP. To read and reply to them, log in to RecurPost and open Inbox.
+  - For anything else on YouTube: tell the user to use the RecurPost app.
 - post_content without schedule_date_time publishes immediately. Ask the user before publishing, deleting or any call that needs confirm: true.
 - Errors show the API's error message and code; explain them to the user instead of retrying blindly. On a 429, wait for retry_after_seconds.`;
 
@@ -95,6 +99,10 @@ async function run(fn: () => Promise<unknown>) {
   try {
     return toolResult(await fn());
   } catch (e) {
+    // Nothing went wrong and there is nothing to fix: the API's text is the answer to show the user
+    if (e instanceof RecurPostApiError && e.code === "youtube_not_available") {
+      return { content: [{ type: "text" as const, text: e.message }], isError: false };
+    }
     return toolResult(errorPayload(e), true);
   }
 }
