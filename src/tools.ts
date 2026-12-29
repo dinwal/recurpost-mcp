@@ -113,7 +113,7 @@ const CONFIRM_DESCRIPTION =
   "Must be true. Set it only after the user has explicitly confirmed this deletion.";
 
 const RARE_POST_OPTIONS =
-  "Rarely used options (Instagram location, people, product and reel tags, audio, collaborators, X threads, AI labels, YouTube playlists, per-network media and covers) are reachable with call_endpoint on the same endpoint; find_endpoints shows them.";
+  "Rarely used options (a Facebook Reel collaborator, Instagram location, people, product and reel tags, audio, collaborators, X threads, AI labels, YouTube playlists, per-network media and covers) are reachable with call_endpoint on the same endpoint; find_endpoints shows them.";
 
 export const CURATED_TOOLS: CuratedTool[] = [
   // --- Account and workspaces ---
