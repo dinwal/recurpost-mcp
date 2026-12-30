@@ -12,7 +12,9 @@ An [MCP (Model Context Protocol)](https://modelcontextprotocol.io) server that g
 - Work with labels, approvals and the workflow board
 - Generate post text, hashtags and images with AI
 - Work inside any workspace you are a member of
-- Reach every other RecurPost API endpoint (301 in all: inbox, feeds, groups, team roles, custom reports, account settings and more) through `find_endpoints` and `call_endpoint`
+- Reach every other RecurPost API endpoint (300 in all: inbox, feeds, groups, team roles, custom reports, account settings and more) through `find_endpoints` and `call_endpoint`
+
+YouTube is not available through the RecurPost API. Use the RecurPost app for YouTube.
 
 ## Upgrading from 1.x
 
@@ -31,9 +33,8 @@ are kept, but:
 - Errors now come back with their real HTTP status, an `error` message and a
   `code`.
 - A few parameters follow the v2 API: `post_content` takes one or several
-  account ids in `id`, `yt_privacy_status` is `public`, `private` or
-  `unlisted`, and a `generate_content_with_ai` follow-up sends `chat_history`
-  along with `ai_id` and `chat_progress`.
+  account ids in `id`, and a `generate_content_with_ai` follow-up sends
+  `chat_history` along with `ai_id` and `chat_progress`.
 
 ## Setup
 
@@ -225,7 +226,7 @@ Each tool is named after the API endpoint it calls.
 
 ### Every other endpoint: `find_endpoints` and `call_endpoint`
 
-The server ships a compact catalog of all 301 RecurPost API v2 endpoints.
+The server ships a compact catalog of all 300 RecurPost API v2 endpoints.
 
 - `find_endpoints` searches it by words (and optionally a module such as
   `inbox`, `feeds` or `workflow_board`) and returns matching endpoint ids
