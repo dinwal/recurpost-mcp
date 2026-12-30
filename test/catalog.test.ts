@@ -7,6 +7,7 @@ import {
   searchEndpoints,
   suggestIds,
 } from "../src/catalog";
+import { CURATED_TOOLS, buildShape } from "../src/tools";
 
 describe("bundled catalog", () => {
   it("holds every endpoint once, each in a listed module", () => {
@@ -17,6 +18,18 @@ describe("bundled catalog", () => {
       expect(MODULES, e.id).toContain(e.module);
       expect(e.summary, e.id).not.toBe("");
     }
+  });
+
+  it("offers nothing for YouTube, which the API does not serve", () => {
+    const names = CATALOG.endpoints.flatMap((e) => [e.id, ...e.params.map((p) => p.name)]);
+    expect(names.filter((name) => /youtube|(^|[._])yt([._]|$)/.test(name))).toEqual([]);
+    const enums = CATALOG.endpoints.flatMap((e) => e.params.flatMap((p) => (p.enum ?? []) as unknown[]));
+    expect(enums).not.toContain("youtube");
+    const texts = CURATED_TOOLS.flatMap((t) => [
+      t.description,
+      ...Object.entries(buildShape(t)).map(([name, schema]) => `${name}: ${schema.description}`),
+    ]);
+    expect(texts.join("\n")).not.toMatch(/youtube|yt_/i);
   });
 
   it("keeps descriptions as plain text", () => {
