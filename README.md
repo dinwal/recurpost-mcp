@@ -12,7 +12,7 @@ An [MCP (Model Context Protocol)](https://modelcontextprotocol.io) server that g
 - Work with labels, approvals and the workflow board
 - Generate post text, hashtags and images with AI
 - Work inside any workspace you are a member of
-- Reach every other RecurPost API endpoint (300 in all: inbox, feeds, groups, team roles, custom reports, account settings and more) through `find_endpoints` and `call_endpoint`
+- Reach every other RecurPost API endpoint (302 in all: inbox, feeds, groups, team roles, custom reports, account settings and more) through `find_endpoints` and `call_endpoint`
 
 YouTube is not available through the RecurPost API. Use the RecurPost app for YouTube.
 
@@ -226,7 +226,7 @@ Each tool is named after the API endpoint it calls.
 
 ### Every other endpoint: `find_endpoints` and `call_endpoint`
 
-The server ships a compact catalog of all 300 RecurPost API v2 endpoints.
+The server ships a compact catalog of all 302 RecurPost API v2 endpoints.
 
 - `find_endpoints` searches it by words (and optionally a module such as
   `inbox`, `feeds` or `workflow_board`) and returns matching endpoint ids
