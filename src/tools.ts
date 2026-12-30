@@ -45,7 +45,6 @@ export const COMPOSE_PARAMS = [
   "in_message",
   "gmb_message",
   "pi_message",
-  "yt_message",
   "tk_message",
   "th_message",
   "bs_message",
@@ -66,12 +65,6 @@ export const COMPOSE_PARAMS = [
   "gbp_offer_coupon_code",
   "gbp_offer_terms",
   "gbp_redeem_offer_link",
-  "yt_title",
-  "yt_category",
-  "yt_privacy_status",
-  "yt_user_tags",
-  "yt_thumb",
-  "yt_video_made_for_kids",
   "tk_privacy_status",
   "tk_allow_comments",
   "tk_allow_duet",
@@ -95,7 +88,6 @@ export const COMPOSE_CORE_PARAMS = [
   "in_message",
   "gmb_message",
   "pi_message",
-  "yt_message",
   "tk_message",
   "th_message",
   "bs_message",
@@ -104,7 +96,7 @@ export const COMPOSE_CORE_PARAMS = [
 ];
 
 const MORE_POST_FIELDS =
-  "The per-network options post_content takes (post types, first comments per network, YouTube, TikTok, Google Business and Pinterest fields and more) work here too through call_endpoint on the same endpoint.";
+  "The per-network options post_content takes (post types, first comments per network, TikTok, Google Business and Pinterest fields and more) work here too through call_endpoint on the same endpoint.";
 
 const WORKSPACE_DESCRIPTION =
   "Workspace to act in (ws_id from workspace_list). Omit to use your default workspace.";
@@ -113,7 +105,7 @@ const CONFIRM_DESCRIPTION =
   "Must be true. Set it only after the user has explicitly confirmed this deletion.";
 
 const RARE_POST_OPTIONS =
-  "Rarely used options (Instagram location, people, product and reel tags, audio, collaborators, X threads, AI labels, YouTube playlists, per-network media and covers) are reachable with call_endpoint on the same endpoint; find_endpoints shows them.";
+  "Rarely used options (Instagram location, people, product and reel tags, audio, collaborators, X threads, AI labels, per-network media and covers) are reachable with call_endpoint on the same endpoint; find_endpoints shows them.";
 
 export const CURATED_TOOLS: CuratedTool[] = [
   // --- Account and workspaces ---
@@ -171,7 +163,7 @@ export const CURATED_TOOLS: CuratedTool[] = [
     name: "connect_social_account_urls",
     endpoint: "connect_social_account_urls",
     description:
-      "Get the links that connect a new social account (Facebook, Instagram, X, LinkedIn, Pinterest, Google Business, TikTok, YouTube, Threads, Bluesky) to a workspace. Give the user the link for the network they want; they open it in a browser to authorize. The new account lands in the given workspace.",
+      "Get the links that connect a new social account (Facebook, Instagram, X, LinkedIn, Pinterest, Google Business, TikTok, Threads, Bluesky) to a workspace. Give the user the link for the network they want; they open it in a browser to authorize. The new account lands in the given workspace.",
     params: ["workspace_id"],
     readOnly: true,
   },
@@ -394,7 +386,7 @@ export const CURATED_TOOLS: CuratedTool[] = [
     name: "schedule_delete",
     endpoint: "schedule_delete",
     description:
-      "Delete schedule slots: one slot by id, every slot of a library (library_id) or every slot of an account (account_id); send exactly one of the three. Needs confirm: true, which you set only after the user has confirmed.",
+      "Delete schedule slots: one slot by id, every slot this API can manage in a library (library_id) or every slot of an account (account_id); send exactly one of the three. Needs confirm: true, which you set only after the user has confirmed.",
     params: ["id", "library_id", "account_id", "confirm", "workspace_id"],
     destructive: true,
   },
@@ -504,7 +496,7 @@ export const CURATED_TOOLS: CuratedTool[] = [
     name: "report_account",
     endpoint: "report_account",
     description:
-      "Analytics for one social account (account_id = smpa_id), or the overview of every account in the workspace when account_id is left out: audience, reach, engagement and the most popular post, each with the previous period for comparison. period: today, yesterday, last_week (default) or last_month; or start_date and end_date (YYYY-MM-DD) together.",
+      "Analytics for one social account (account_id = smpa_id), or the overview of every account in the workspace when account_id is left out (some workspaces do not allow the overview; then ask for one account at a time): audience, reach, engagement and the most popular post, each with the previous period for comparison. period: today, yesterday, last_week (default) or last_month; or start_date and end_date (YYYY-MM-DD) together.",
     params: ["account_id", "period", "start_date", "end_date", "workspace_id"],
     readOnly: true,
   },
@@ -596,7 +588,6 @@ const NETWORK_NAMES: Record<string, string> = {
   in: "Instagram",
   gmb: "Google Business",
   pi: "Pinterest",
-  yt: "YouTube (the video description)",
   tk: "TikTok",
   th: "Threads",
   bs: "Bluesky",
