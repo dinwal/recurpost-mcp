@@ -296,6 +296,18 @@ describe("error handling", () => {
     });
   });
 
+  it("shows the YouTube refusal as a plain answer, not as an error", async () => {
+    const error = "YouTube’s terms don’t allow us to share YouTube report data through the API or MCP.";
+    await connect(() => jsonResponse({ status: 403, error, code: "youtube_not_available" }, 403));
+    for (const result of [
+      await call("report_account", { account_id: "yt-1" }),
+      await call("call_endpoint", { endpoint: "report_account", params: { account_id: "yt-1" } }),
+    ]) {
+      expect(result.isError).toBe(false);
+      expect(result.text).toBe(error);
+    }
+  });
+
   it("shows Retry-After on a 429", async () => {
     await connect(() =>
       jsonResponse({ status: 429, error: "Rate limit reached.", code: "rate_limited" }, 429, {
