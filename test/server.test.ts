@@ -207,6 +207,13 @@ describe("curated tools", () => {
     expect(many.body.id).toEqual(["acc-1", "acc-2"]);
   });
 
+  it("post_content and add_content_in_library send the LinkedIn comment and repost switches", async () => {
+    for (const tool of ["post_content", "add_content_in_library"]) {
+      await call(tool, { id: "id-1", message: "Hi", ln_comments_disabled: 1, ln_reshare_disabled: 1 });
+      expect(mock.apiCalls().at(-1)!.body).toMatchObject({ ln_comments_disabled: 1, ln_reshare_disabled: 1 });
+    }
+  });
+
   it("post_content takes Facebook and Instagram post types as one value or a list", async () => {
     await call("post_content", { id: "acc-1", message: "Hi", fb_post_type: "story", in_post_type: "reel" });
     const listed = await call("post_content", {

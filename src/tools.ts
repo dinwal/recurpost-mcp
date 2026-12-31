@@ -53,6 +53,8 @@ export const COMPOSE_PARAMS = [
   "in_reel_share_in_feed",
   "fb_first_comment",
   "ln_first_comment",
+  "ln_comments_disabled",
+  "ln_reshare_disabled",
   "in_first_comment",
   "ln_document",
   "ln_document_title",
